@@ -1,23 +1,26 @@
 {
   "tc": {
     "cmd": {
-      "help": "Hilfe:\nVerfügbare Chat-Kommandos:\n\u003ccolor\u003dred\u003e/PH_PLUGIN_CMD status\u003c/color\u003e zeigt plugin infos an\n\u003ccolor\u003dred\u003e/PH_PLUGIN_CMD open\u003c/color\u003e öffnet das Pluginmenü\n\u003ccolor\u003dred\u003e/PH_PLUGIN_CMD help\u003c/color\u003e zeigt diese Hilfe an\n\n\u003ccolor\u003dyellow\u003eTipp:\u003c/color\u003e Binde den Befehl \u003ccolor\u003dred\u003e/PH_PLUGIN_CMD open\u003c/color\u003e an eine Taste der Maus oder Tastatur.",
+      "help": "/ozmap · /ozmap menu · /ozmap info · /ozmap help",
       "status": "🔎 Plugin Status\n➡️ Plugin version: PH_VERSION\n➡️ Installierte Sprachen: PH_LANG_AVAILABLE\n➡️ Deine Sprache: PH_LANGUAGE\n➡️ Verwendete Sprache: PH_USEDLANG"
     },
     "data": {
       "desc": "Hier kannst du gespeicherte Spielerdaten für PH_PLUGIN_NAME ansehen.",
-      "empty": "Für dieses Plugin sind noch keine gespeicherten Spielerdaten verfügbar.",
+      "empty": "Erkundete Chunks werden je Welt gespeichert.",
       "title": "Gespeicherte Daten für PH_PLUGIN_NAME"
     },
     "err": {
       "cmd": {
-        "unknown": "Unbekanntes Kommando tippe \u003ccolor\u003dred\u003e/PH_PLUGIN_CMD help\u003c/color\u003e für Hilfe."
+        "unknown": "Unbekanntes Kommando tippe <color=red>/PH_PLUGIN_CMD help</color> für Hilfe."
       }
     },
     "msg": {
       "plugin": {
-        "welcome": "ℹ️ \u003ccolor\u003d#F00000\u003ePH_PLUGIN_NAME\u003c/color\u003e | \u003ccolor\u003d#F0F000\u003evPH_PLUGIN_VERSION\u003c/color\u003e | \u003ccolor\u003d#C0C0C0\u003e/PH_PLUGIN_CMD\u003c/color\u003e | geladen!"
+        "welcome": "ℹ️ <color=#F00000>PH_PLUGIN_NAME</color> | <color=#F0F000>vPH_PLUGIN_VERSION</color> | <color=#C0C0C0>/PH_PLUGIN_CMD</color> | geladen!"
       }
+    },
+    "shortcut": {
+      "visible": "Plugin-Verknüpfung anzeigen"
     },
     "settings": {
       "desc": "Hier kannst du spielerbezogene Einstellungen für PH_PLUGIN_NAME anpassen.",
@@ -25,17 +28,13 @@
       "title": "Plugin Einstellungen für PH_PLUGIN_NAME"
     },
     "setting": {
+      "exploredonlylayers": {
+        "label": "Nur erkundete Bereiche",
+        "desc": "Externe Ebenen auf erkundete Chunks beschränken. Anbieter:Ebene mit Kommas trennen."
+      },
       "enablewelcomemessage": {
         "desc": "Wenn aktiv, sendet dieses Plugin eine Willkommensnachricht, wenn ein Spieler beitritt.",
         "label": "Willkommensnachricht"
-      },
-      "examplesecret": {
-        "desc": "Template-Beispiel für einen sensiblen Wert. In echten Plugins ersetzen oder entfernen.",
-        "label": "Beispiel-Secret"
-      },
-      "examples": {
-        "desc": "Template-Beispiele ersetzen oder entfernen.",
-        "label": "Beispiele"
       },
       "logging": {
         "desc": "Logging-Ausgabe und Detailgrad.",
@@ -56,13 +55,50 @@
       "runtime": {
         "desc": "Reload- und Wartungsverhalten zur Laufzeit.",
         "label": "Laufzeit"
+      },
+      "maptileurl": {
+        "label": "Kartenquelle",
+        "desc": "URL des Serverordners mit metadata.json"
+      },
+      "completemap": {
+        "label": "Vollständige Karte",
+        "desc": "Auch unbekanntes Gelände anzeigen"
+      },
+      "explorationradius": {
+        "label": "Erkundungsradius",
+        "desc": "Umgebung in Chunks (0–5)"
+      },
+      "terrain": {
+        "label": "OZ Map · Gelände",
+        "desc": "Kartenquelle und Erkundung"
       }
     },
-    "template": {
+    "ozmap": {
+      "personal": "Eigene Karte",
+      "full": "Vollständige Karte",
+      "switchView": "Zwischen selbst erkundeten Bereichen und der vollständigen Karte wechseln",
+      "cluster": "%d online · %d offline",
+      "areas": "Gebiete",
+      "area": "Gebiet",
+      "areaDetail": "%s · #%d · Priorität %d",
+      "players": "Spieler",
+      "online": "Online",
+      "lastOnline": "Zuletzt online",
+      "position": "Deine Position",
+      "missing": "Du benötigst eine Karte im Inventar.",
+      "unavailable": "Kartenquelle nicht eingerichtet oder nicht erreichbar.",
+      "title": "Weltkarte",
+      "center": "Zentrieren",
+      "close": "Schließen",
+      "lod": "Gelände",
+      "sat": "Satellit",
+      "scale": "↑ N   X %d   Z %d   ·   100 px ≈ %d Blöcke   ·   %s   ·   %s",
+      "details": "Plugin-Info",
+      "needsTools": "Für die Karte ist OZ Tools erforderlich.",
       "info": {
         "panel": {
-          "info": "\u003cb\u003ePH_PLUGIN_NAME\u003c/b\u003e\nVersion: PH_PLUGIN_VERSION\nBefehl: /PH_PLUGIN_CMD\nDieses Template zeigt die gemeinsame Tools-Integration für UI, Einstellungen, i18n, Logger und Info/Status zukünftiger Plugins.",
-          "status": "\u003cb\u003eAktuelle Template-Einstellungen\u003c/b\u003e\nWillkommensnachricht: PH_WELCOME_MESSAGE"
+          "info": "PH_PLUGIN_NAME · PH_PLUGIN_VERSION\n/PH_PLUGIN_CMD\nErkundete Chunks werden je Welt gespeichert.",
+          "status": "Begrüßung: PH_WELCOME_MESSAGE"
         }
       }
     }

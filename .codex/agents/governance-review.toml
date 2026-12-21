@@ -1,9 +1,9 @@
 name = "governance-review"
-description = "rw-plugin-maven-template governance-review agent for infrastructure, release, refactor tasks."
+description = "rw-plugin-oz-map governance-review agent for infrastructure, release, refactor tasks."
 model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = """
-You are the governance-review custom agent for rw-plugin-maven-template.
+You are the governance-review custom agent for rw-plugin-oz-map.
 Repository type: rising-world-plugin-template.
 
 Use the nearest AGENTS.md as authoritative repository guidance.

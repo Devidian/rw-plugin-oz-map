@@ -1,0 +1,17 @@
+- Group market criers separately from Shop traders.
+- Display optional third-party layers with independent controls, exploration clipping and revalidated click actions.
+- Group map layers by plugin and highlight enabled buttons without changing their labels.
+- Restore movement after closing the map, separate terrain controls and label the green player marker.
+- Use shared panel colors and new Modern and Classic icons. Position the player tooltip above the native zoom view.
+- Add the player shortcut switch and reuse recently viewed map tiles for up to five minutes.
+- Keep recently viewed terrain attached during panning and preload neighboring tiles within the existing display limit.
+- Move imagery selection into the compact map toolbar and map details into the status bar. Add a sidebar icon and corner close button.
+- Add the OZ Map foundation, individual exploration and native viewport.
+- Toggle native areas on the world map and hover over the information markers for details.
+- Group nearby players on the map, zoom in on click and retain nearby offline positions while panning.
+- Anchor the player toggle at the top left and move player markers with the native map while dragging.
+- Show nearby players in explored map regions with a sidebar toggle and last-online tooltips for administrators.
+- Group personally known Stargates separately and remove disabled layers from open maps.
+- Group Restorers and Augmenters on the Service NPC layer.
+- Group nearby Shop traders by zoom level. Click a numbered marker to zoom in.
+- Admins and players on full-map servers can switch between My map and Full map without losing their current viewport.

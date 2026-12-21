@@ -1,23 +1,26 @@
 {
   "tc": {
     "cmd": {
-      "help": "Help:\nAvailable chat commands:\n\u003ccolor\u003dred\u003e/PH_PLUGIN_CMD status\u003c/color\u003e shows plugin infos\n\u003ccolor\u003dred\u003e/PH_PLUGIN_CMD open\u003c/color\u003e opens the plugin menu\n\u003ccolor\u003dred\u003e/PH_PLUGIN_CMD help\u003c/color\u003e shows this help\n\n\u003ccolor\u003dyellow\u003eTip:\u003c/color\u003e Bind the command \u003ccolor\u003dred\u003e/PH_PLUGIN_CMD open\u003c/color\u003e to a mouse button or keyboard key.",
+      "help": "/ozmap · /ozmap menu · /ozmap info · /ozmap help",
       "status": "🔎 Plugin Status\n➡️ Plugin version: PH_VERSION\n➡️ Installed languages: PH_LANG_AVAILABLE\n➡️ Your language: PH_LANGUAGE\n➡️ Used language: PH_USEDLANG\n➡️ Translated by: Devidian"
     },
     "data": {
       "desc": "Here you can view stored player data for PH_PLUGIN_NAME.",
-      "empty": "No stored player data is available for this plugin yet.",
+      "empty": "Explored chunks are saved separately for each world.",
       "title": "Saved Data for PH_PLUGIN_NAME"
     },
     "err": {
       "cmd": {
-        "unknown": "Unknown command. Type \u003ccolor\u003dred\u003e/PH_PLUGIN_CMD help\u003c/color\u003e for help."
+        "unknown": "Unknown command. Type <color=red>/PH_PLUGIN_CMD help</color> for help."
       }
     },
     "msg": {
       "plugin": {
-        "welcome": "ℹ️ \u003ccolor\u003d#F00000\u003ePH_PLUGIN_NAME\u003c/color\u003e | \u003ccolor\u003d#F0F000\u003evPH_PLUGIN_VERSION\u003c/color\u003e | \u003ccolor\u003d#C0C0C0\u003e/PH_PLUGIN_CMD\u003c/color\u003e | loaded!"
+        "welcome": "ℹ️ <color=#F00000>PH_PLUGIN_NAME</color> | <color=#F0F000>vPH_PLUGIN_VERSION</color> | <color=#C0C0C0>/PH_PLUGIN_CMD</color> | loaded!"
       }
+    },
+    "shortcut": {
+      "visible": "Show plugin shortcut"
     },
     "settings": {
       "desc": "Here you can adjust the player-facing settings for PH_PLUGIN_NAME.",
@@ -25,17 +28,13 @@
       "title": "Plugin Settings for PH_PLUGIN_NAME"
     },
     "setting": {
+      "exploredonlylayers": {
+        "label": "Explored only",
+        "desc": "Restrict external layers to explored chunks. Separate provider:layer keys with commas."
+      },
       "enablewelcomemessage": {
         "desc": "If true, this plugin sends a welcome message when a player joins.",
         "label": "Welcome message"
-      },
-      "examplesecret": {
-        "desc": "Template example for a sensitive value. Replace or remove in real plugins.",
-        "label": "Example secret"
-      },
-      "examples": {
-        "desc": "Replace or remove template-only examples.",
-        "label": "Examples"
       },
       "logging": {
         "desc": "Logging output and verbosity.",
@@ -56,13 +55,50 @@
       "runtime": {
         "desc": "Runtime reload and maintenance behavior.",
         "label": "Runtime"
+      },
+      "maptileurl": {
+        "label": "Map source",
+        "desc": "URL of the server folder containing metadata.json"
+      },
+      "completemap": {
+        "label": "Complete map",
+        "desc": "Show unexplored terrain too"
+      },
+      "explorationradius": {
+        "label": "Exploration radius",
+        "desc": "Surrounding chunks (0–5)"
+      },
+      "terrain": {
+        "label": "OZ Map · Terrain",
+        "desc": "Tile source and exploration"
       }
     },
-    "template": {
+    "ozmap": {
+      "personal": "My map",
+      "full": "Full map",
+      "switchView": "Switch between personally explored terrain and the full map",
+      "cluster": "%d online · %d offline",
+      "areas": "Areas",
+      "area": "Area",
+      "areaDetail": "%s · #%d · Priority %d",
+      "players": "Players",
+      "online": "Online",
+      "lastOnline": "Last online",
+      "position": "Your position",
+      "missing": "You need a map in your inventory.",
+      "unavailable": "Map source is not configured or unavailable.",
+      "title": "World map",
+      "center": "Recenter",
+      "close": "Close",
+      "lod": "Terrain",
+      "sat": "Satellite",
+      "scale": "↑ N   X %d   Z %d   ·   100 px ≈ %d blocks   ·   %s   ·   %s",
+      "details": "Plugin info",
+      "needsTools": "The map requires OZ Tools.",
       "info": {
         "panel": {
-          "info": "\u003cb\u003ePH_PLUGIN_NAME\u003c/b\u003e\nVersion: PH_PLUGIN_VERSION\nCommand: /PH_PLUGIN_CMD\nThis template demonstrates shared Tools UI, settings, i18n, logger, and info/status integration for future plugins.",
-          "status": "\u003cb\u003eCurrent template settings\u003c/b\u003e\nWelcome message: PH_WELCOME_MESSAGE"
+          "info": "PH_PLUGIN_NAME · PH_PLUGIN_VERSION\n/PH_PLUGIN_CMD\nExplored chunks are saved separately for each world.",
+          "status": "Welcome message: PH_WELCOME_MESSAGE"
         }
       }
     }

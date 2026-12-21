@@ -1,8 +1,13 @@
 # PLANS.md
 
+- [x] Registered layer switches and Stargate clustering. Accepted on Development.
 Planning is stored in repository-local docs.
 
-- [Optional OZ runtime acceptance](docs/active/optional-oz.md)
+- Personal and full map switch accepted on Development. M6 Shop markers and clustering accepted. M7 Marketplace accepted. M7.1 Service NPCs accepted. M8 GPS accepted. Grouped layer navigation accepted on Development.
+- [M4 technical acceptance](docs/archive/2026-12-21-map-m4.md) · [M5 Land Claim accepted](docs/roadmaps/map.md#milestone-5--land-claim-integration)
+- [M3 accepted on Development](docs/archive/2026-12-21-map-m3.md)
+- [M2.1 accepted on Development](docs/archive/2026-12-21-map-m2.md)
+- [M1 accepted · handoff to M2](docs/handoff/2026-12-21-map-m1.md) · [Full backlog](docs/roadmaps/map.md)
 - Active implementation tasks: [docs/active/](docs/active/)
 - Roadmaps and larger plans: [docs/roadmaps/](docs/roadmaps/)
 - Completed phase summaries: [docs/phase-archive.md](docs/phase-archive.md)

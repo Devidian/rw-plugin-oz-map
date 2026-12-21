@@ -1,7 +1,7 @@
 # Repository Policy
 
 ## Runtime Policy
-- Java 25 is the baseline for new Rising World Unity plugin repositories generated from this template.
+- Java 25 is the baseline for OZ Map.
 - Keep Maven compiler source, target, and release settings at 25 for new plugins unless the target server explicitly requires another supported level.
 - Runtime/tooling changes must be reflected in `README.md`, `HISTORY.md`, CI, and packaging files when affected.
 
@@ -16,7 +16,7 @@
   `Listener` interface.
 
 ## Template Adaptation Policy
-- New feature plugins begin as an adapted copy of this repository. Rename the
+- New feature plugins begin as an adapted copy of rw-plugin-maven-template. Rename the
   template packages, classes, assets, descriptor metadata, documentation, and
   player-facing wording for the owning feature.
 - Retain the supplied template classes and their responsibilities. Do not

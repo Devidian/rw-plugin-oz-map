@@ -1,23 +1,12 @@
 # AGENTS.md
 
-## Repository Purpose
-This repository is the canonical Maven baseline for new Rising World Unity Java plugins in this workspace.
-
-It must remain usable as a standalone template repository. Workspace-root orchestration is optional and must never be required for normal use.
-
 ## Ownership
-Owns:
-- baseline Maven project layout
-- Java 25 plugin runtime defaults
-- GitHub tag-release workflow conventions
-- baseline documentation, policy, and agent workflow structure
-- baseline examples for shared Tools UI, settings metadata, logging, and plugin
-  info/status conventions
 
-Does not own:
-- feature-plugin business logic
-- shared runtime helpers that belong in `rw-plugin-oz-tools`
-- workspace-root orchestration rules
+OZ Map owns terrain presentation, viewport transforms and per-world exploration.
+Read PLANS.md for the active milestone and backlog. Preserve server-side
+masking, per-player isolation, bounded tile work and shared erasure.
+The renderer owns tile publication. OZ Tools owns shared UI and settings.
+Keep this checkout independently buildable.
 
 ## Mandatory Workflow Rules
 - Preserve the Java 25 baseline.
@@ -37,7 +26,7 @@ Does not own:
   classes; feature workflows, persistence, UI construction, integration code,
   and non-trivial event handling belong in thematic subpackages.
 - Do not let delegated classes implement `net.risingworld.api.events.Listener`.
-- New plugins must be created by adapting this repository, not by recreating a
+- New plugins must be created by adapting rw-plugin-maven-template, not by recreating a
   separate skeleton. Rename template packages, classes, assets, descriptor
   metadata, documentation, and player-facing labels to match the feature.
 - Preserve the supplied template classes and their responsibilities. Do not
@@ -51,7 +40,7 @@ Does not own:
 - Run `mvn -B -DskipTests package` for build-impacting changes.
 - Run `mvn -B test` when tests exist.
 - Review `.github/workflows/*` when release behavior or artifact names change.
-- Update this template whenever a convention should apply to future plugin repositories.
+- Coordinate reusable conventions with the Maven template owner.
 
 ## CodeMap
 

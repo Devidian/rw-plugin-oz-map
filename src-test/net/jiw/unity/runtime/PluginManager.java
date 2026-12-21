@@ -4,6 +4,7 @@ import net.risingworld.api.Plugin;
 
 /** Test substitute for the native registry used by final Plugin methods. */
 public final class PluginManager {
+    public static int getPluginIDFromContext() { return 1; }
     public static Plugin tools;
     public static Plugin wallet;
 

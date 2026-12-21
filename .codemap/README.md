@@ -1,11 +1,13 @@
-# rw-plugin-maven-template
-<!-- codemap-id: rw-plugin-maven-template -->
+# rw-plugin-oz-map
+<!-- codemap-id: rw-plugin-oz-map -->
 
 ## Purpose
 
-Canonical standalone Maven scaffold for Rising World plugins. The [plugin descriptor](../src/resources/plugin.yml) names [MavenTemplate](../src/de/omegazirkel/risingworld/MavenTemplate.java) as its lifecycle entry.
+In-game terrain map and exploration. The [plugin descriptor](../src/resources/plugin.yml) names [OZMap](../src/de/omegazirkel/risingworld/OZMap.java) as its lifecycle entry.
 
 ## Modules
+
+- [Terrain](modules/terrain.md) — native map, tile requests and persistent exploration.
 
 - [runtime](modules/runtime.md) — Lifecycle, player events, configuration and UI examples.
 - [integrations](modules/integrations.md) — Optional integration examples for sibling plugin APIs.
@@ -16,5 +18,5 @@ Canonical standalone Maven scaffold for Rising World plugins. The [plugin descri
 
 ## Dependencies
 
-- `rw-plugin-oz-tools/shared-api` — provided at compile time, optional at runtime. [Evidence](../pom.xml)
-- `rw-plugin-oz-tools/ui-settings` — the runtime retains scoped menu and provider registrations and retires them on disable. [Runtime](../src/de/omegazirkel/risingworld/template/runtime/TemplatePluginRuntime.java)
+- `rw-plugin-oz-tools/shared-api` — provided at compile time, required for maps and player erasure. [Evidence](../pom.xml)
+- `rw-plugin-oz-tools/ui-settings` — the runtime retains scoped menu and provider registrations and retires them on disable. [Runtime](../src/de/omegazirkel/risingworld/ozmap/runtime/MapPluginRuntime.java)

@@ -1,20 +1,20 @@
 import static org.junit.Assert.*;
-import static de.omegazirkel.risingworld.template.integration.OzIntegration.Result.*;
+import static de.omegazirkel.risingworld.ozmap.integration.OzIntegration.Result.*;
 
 import java.util.concurrent.atomic.AtomicReference;
 
 import org.junit.After;
 import org.junit.Test;
 
-import de.omegazirkel.risingworld.MavenTemplate;
-import de.omegazirkel.risingworld.template.integration.OzIntegration;
+import de.omegazirkel.risingworld.OZMap;
+import de.omegazirkel.risingworld.ozmap.integration.OzIntegration;
 import de.omegazirkel.risingworld.tools.bridge.AuditEvent;
 import de.omegazirkel.risingworld.tools.bridge.EventBridge;
 import de.omegazirkel.risingworld.tools.ui.PluginMenuManager;
 import net.jiw.unity.runtime.PluginManager;
 
 public class OzIntegrationTest {
-    private final OzIntegration oz = new OzIntegration(new MavenTemplate());
+    private final OzIntegration oz = new OzIntegration(new OZMap());
 
     @After
     public void cleanup() {
@@ -28,7 +28,7 @@ public class OzIntegrationTest {
             @Override
             protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
                 if (name.startsWith("de.omegazirkel.risingworld.tools.")) throw new ClassNotFoundException(name);
-                if (!name.equals(MavenTemplate.class.getName())) return super.loadClass(name, resolve);
+                if (!name.equals(OZMap.class.getName())) return super.loadClass(name, resolve);
                 try (var stream = getResourceAsStream(name.replace('.', '/') + ".class")) {
                     byte[] bytes = stream.readAllBytes();
                     return defineClass(name, bytes, 0, bytes.length);
@@ -37,19 +37,19 @@ public class OzIntegrationTest {
                 }
             }
         };
-        PluginManager.tools = (net.risingworld.api.Plugin) isolated.loadClass(MavenTemplate.class.getName())
+        PluginManager.tools = (net.risingworld.api.Plugin) isolated.loadClass(OZMap.class.getName())
                 .getConstructor().newInstance();
         assertTrue(oz.toolsAvailable());
         assertFalse(oz.shortcutAvailable());
         assertFalse(oz.eventsAvailable());
         assertEquals(UNAVAILABLE, transfer());
-        PluginManager.tools = new MavenTemplate();
+        PluginManager.tools = new OZMap();
         assertTrue(oz.shortcutAvailable());
     }
 
     @Test
     public void eventsAreLazyAndOnlyConfirmHandoff() throws Exception {
-        PluginManager.tools = new MavenTemplate();
+        PluginManager.tools = new OZMap();
         assertFalse(oz.eventsAvailable());
         assertEquals(UNAVAILABLE, oz.publish(null, "start", "", () -> { throw new AssertionError(); }));
         var captured = new AtomicReference<AuditEvent>();
@@ -71,7 +71,7 @@ public class OzIntegrationTest {
     @Test
     public void scopedShortcutFollowsToolsLifetime() throws Exception {
         assertEquals(UNAVAILABLE, oz.registerShortcut("key", "label", p -> {}));
-        PluginManager.tools = new MavenTemplate();
+        PluginManager.tools = new OZMap();
         assertTrue(oz.shortcutAvailable());
         var field = PluginMenuManager.class.getDeclaredField("scopedMenus");
         field.setAccessible(true);
@@ -83,7 +83,7 @@ public class OzIntegrationTest {
         PluginManager.tools = null;
         assertFalse(oz.shortcutAvailable());
         assertTrue(menus.isEmpty());
-        PluginManager.tools = new MavenTemplate();
+        PluginManager.tools = new OZMap();
         assertEquals(SUCCESS, oz.registerShortcut("key", "label", p -> {}));
         oz.close();
         assertTrue(menus.isEmpty());
@@ -94,7 +94,7 @@ public class OzIntegrationTest {
         public boolean success;
     }
 
-    public static final class Wallet extends MavenTemplate {
+    public static final class Wallet extends OZMap {
         int calls;
         Reply reply;
         public Reply transferIdempotent(int from, int to, long value, String reason, String currency,
@@ -112,9 +112,9 @@ public class OzIntegrationTest {
     @Test
     public void onlyExplicitWalletConfirmationSucceeds() {
         assertEquals(UNAVAILABLE, transfer());
-        PluginManager.tools = new MavenTemplate();
+        PluginManager.tools = new OZMap();
         assertEquals(UNAVAILABLE, transfer());
-        PluginManager.wallet = new MavenTemplate();
+        PluginManager.wallet = new OZMap();
         assertEquals(UNAVAILABLE, transfer());
         var wallet = new Wallet();
         PluginManager.wallet = wallet;

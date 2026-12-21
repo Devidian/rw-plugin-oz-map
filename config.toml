@@ -2,7 +2,7 @@
 # Scope: rw-plugin-oz-* and closely related Maven plugin repositories
 
 [project]
-name = "rw-plugin-maven-template"
+name = "rw-plugin-oz-map"
 family = "rw-plugin-oz-*"
 baseline_template = "rw-plugin-maven-template"
 language = "java"

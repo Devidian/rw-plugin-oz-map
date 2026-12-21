@@ -1,9 +1,9 @@
 name = "implementer"
-description = "rw-plugin-maven-template implementer agent for feature, bugfix, refactor, infrastructure tasks."
+description = "rw-plugin-oz-map implementer agent for feature, bugfix, refactor, infrastructure tasks."
 model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 developer_instructions = """
-You are the implementer custom agent for rw-plugin-maven-template.
+You are the implementer custom agent for rw-plugin-oz-map.
 Repository type: rising-world-plugin-template.
 
 Use the nearest AGENTS.md as authoritative repository guidance.

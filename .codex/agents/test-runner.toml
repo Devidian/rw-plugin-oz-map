@@ -1,9 +1,9 @@
 name = "test-runner"
-description = "rw-plugin-maven-template test-runner agent for feature, bugfix, migration, release tasks."
+description = "rw-plugin-oz-map test-runner agent for feature, bugfix, migration, release tasks."
 model = "gpt-6-luna"
 model_reasoning_effort = "high"
 developer_instructions = """
-You are the test-runner custom agent for rw-plugin-maven-template.
+You are the test-runner custom agent for rw-plugin-oz-map.
 Repository type: rising-world-plugin-template.
 
 Use the nearest AGENTS.md as authoritative repository guidance.

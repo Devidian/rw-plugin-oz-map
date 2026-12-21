@@ -1,8 +1,8 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import de.omegazirkel.risingworld.MavenTemplate;
-import de.omegazirkel.risingworld.template.PluginSettings;
+import de.omegazirkel.risingworld.OZMap;
+import de.omegazirkel.risingworld.ozmap.PluginSettings;
 import net.jiw.unity.runtime.PluginTimerManager;
 
 /** Run with the packaged JAR, API and test fixtures only (no Maven dependencies). */
@@ -11,11 +11,11 @@ public class StandaloneSmoke {
         Path directory = Path.of("target/standalone");
         Files.createDirectories(directory.resolve("i18n"));
         for (String file : new String[] {"settings.default.json", "i18n/en.json", "i18n/de.json"}) {
-            Files.copy(Path.of("dist/MavenTemplate", file), directory.resolve(file),
+            Files.copy(Path.of("dist/OZMap", file), directory.resolve(file),
                     java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         }
         for (int i = 0; i < 2; i++) {
-            var plugin = new MavenTemplate();
+            var plugin = new OZMap();
             plugin.onEnable();
             var settings = PluginSettings.getInstance();
             if (settings.enableWelcomeMessage != (i == 1)) throw new AssertionError();

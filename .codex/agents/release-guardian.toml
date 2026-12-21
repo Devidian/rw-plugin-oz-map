@@ -1,9 +1,9 @@
 name = "release-guardian"
-description = "rw-plugin-maven-template release-guardian agent for release tasks."
+description = "rw-plugin-oz-map release-guardian agent for release tasks."
 model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 developer_instructions = """
-You are the release-guardian custom agent for rw-plugin-maven-template.
+You are the release-guardian custom agent for rw-plugin-oz-map.
 Repository type: rising-world-plugin-template.
 
 Use the nearest AGENTS.md as authoritative repository guidance.

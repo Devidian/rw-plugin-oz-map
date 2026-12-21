@@ -1,135 +1,78 @@
-# Maven Plugin Template for Rising World
+# OZ Map
 
-Use this repository as template for new Rising World Plugins.
+Use `/ozmap` with a native map in your inventory. The OZ radial menu and
+`/ozmap menu` offer the map and plugin information. Drag to pan, scroll to
+zoom and use Recenter to return to your position. The toolbar switches between terrain and available satellite imagery. The status bar below the map shows the view
+center, north, approximate scale, heading and selected imagery.
 
-New to plugin development? Start with the guide in your language:
-[Deutsch](docs/plugins-mit-vscode-und-maven.de.md) ·
-[English](docs/plugins-with-vscode-and-maven.en.md).
+## My map and Full map
 
-## Files included
+The toolbar shows the current view. Admins can always switch. Other players can switch when the server enables `completeMap`. The first view follows the server default. Reopening retains the selection until disconnect, plugin reload or settings reload. Zoom, imagery, position and layer selection stay unchanged.
 
-- [.github/workflows/ci.yml](.github/workflows/ci.yml)
-  - for GitHub Action, you have to change `Devidian/rw-plugin-maven-template` here (2x)
-- [src/assembly/rw-plugin-maven-template.xml](src/assembly/rw-plugin-maven-template.xml)
-  - this is needed to pack you plugin as zip, change atleast directory/outputDirectory here
-  - change name to your `pom.project.artifactId`
-  - i use `pom.project.name` for directory/outputDirectory
-- [src/resources/plugin.yml](src/resources/plugin.yml)
-  - your plugin definition file, change as you need
-- [src/de/omegazirkel/risingworld/MavenTemplate.java](src/de/omegazirkel/risingworld/MavenTemplate.java)
-  - sample main file for your plugin, change name and path as you need (dont forget to change it in plugin.yml too)
-- [pom.xml](pom.xml)
-  - maven file, change as you need it
-- [HISTORY.md](HISTORY.md)
-  - for your changelog
-- [README.md](README.md)
-  - this file, override it as you like
-- [DESIGN.md](DESIGN.md)
-  - synchronized portfolio UI/design baseline; keep it aligned with the root copy
+My map masks unexplored terrain and clips areas and exploration-dependent layers. Full map displays published terrain without recording extra visits. Provider permissions and player position privacy still apply. Losing admin rights restores My map immediately on a restricted server.
 
-## Baseline behavior
+## Installation
 
-With OZ Tools 0.31.3 or later, the template's shortcut shows a tooltip when
-the player hides shortcut labels. For icon-only buttons in a plugin-owned overlay, resolve help
-text through the player's language catalog and call `setTextTooltip` on the
-clickable element.
+Use Java 25, Rising World 0.9.4.5 and OZ Tools with the map erasure step.
+Without Tools only diagnostic commands are available. No Manager or other
+plugin is required. Install the local Tools build first, then run
+`mvn -B test` and `mvn -B -DskipTests package`. Install the contents of
+`dist/OZMap` as a plugin folder.
 
-- Builds with JDK 25 (`--release 25`) against the bundled Rising World PluginAPI
-  0.9.4 JAR. Refresh `libs/PluginAPI.jar` from the target game installation
-  when its API changes, and keep the POM and CI API coordinates aligned.
-- Runs standalone. See the [optional OZ integration guide](docs/optional-oz.md)
-  for Maven setup, lifecycle and tested shortcut, Wallet and Event examples.
-- Uses the same JSON settings and translations with or without Tools. A server
-  timer checks the active world file every two seconds. Without shared UI,
-  commands return translated text.
+## External layers
 
-### With compatible OZ Tools
+Each provider’s admin panel includes Registered map layers. All switches default to on. Disabling a layer removes it from all maps, including full and admin views. Re-enabling makes it selectable again. Stargate markers show only personally known gates in the current world and cluster separately from NPCs.
 
-- Registers a shared inventory overlay button through `InventoryOverlayButtons`
-  so players get a compact entrypoint below the inventory.
-- Registers a default-visible shortcut visibility provider through
-  `PluginShortcutVisibility`; real plugins should connect this to a persisted
-  player setting when they expose player preferences.
-- Registers a `SharedIndicators` provider stub. The template returns `false` by
-  default; real plugins should only show indicators when they have meaningful
-  player-specific state.
-- Registers a `PluginInfoStatusProvider` with generic RichText info/status
-  content for the shared Tools Info/Status panel.
-- Adds an `Info / Status` action to the plugin-owned radial menu. It uses the
-  Tools-registered `info-status` asset key; generated plugins should not
-  register a duplicate copy of that shared icon.
-- Registers player settings, player data, and admin-only `PluginSettings`
-  metadata with `PlayerPluginSettingsOverlay`.
-- Includes an optional reflection-based `WalletBridge` scaffold for economy
-  integrations. It covers Wallet availability, default currency, currency
-  listing, currency registration, deposit, withdraw, balance, and default
-  currency convenience calls without a compile-time Wallet dependency.
-- Includes grouped sample admin settings metadata for booleans and strings, plus
-  a hidden sensitive value example that should be replaced or removed in real
-  plugins.
-- Uses one Tools logger keyed by the plugin name when available.
-- Uses the `plugin.yml` entry class as the sole Rising World event listener.
-  That class only wires lifecycle and dispatches events; runtime and feature
-  logic live in focused classes under `template/`.
+The sidebar groups available layers under each plugin name. Active buttons use the navigation accent, a filled background and a thicker border. Click again to turn a layer off.
 
-## Shared Tools conventions
+Plugins can register independent layers through the OZ Tools MapLayers API. Available layers start off in each open map. Each provider controls its labels, visible objects and actions. Clicking an interactive symbol closes the map before the provider opens its workflow. Without providers no extra buttons appear.
 
-Future plugins generated from this template should route shared infrastructure
-through `rw-plugin-oz-tools`:
+In individual terrain mode, external layers default to explored chunks. A provider can request wider visibility. Set `exploredOnlyLayers` to comma-separated `provider:layer` IDs to narrow that visibility. Empty means no overrides. Invalid nonempty IDs restrict every external layer. Full terrain mode bypasses exploration clipping only. Provider authorization always applies.
 
-- Template adaptation: start from this repository and rename the template
-  packages, classes, assets, descriptor metadata, documentation, and
-  player-facing labels. Keep its classes and responsibilities unless a concrete
-  documented technical reason requires a deviation. In particular, retain the
-  supplied `PluginSettings` plus settings-file model instead of introducing a
-  settings `record` or a separate configuration implementation.
+Build with the Tools version containing MapLayers. Existing installations with the M3 erasure API but no MapLayers retain the built-in layers only.
 
-- Event architecture: the entry class is the only
-  `net.risingworld.api.events.Listener` and the only target of
-  `registerEventListener(...)`. Keep event methods as thin dispatchers and put
-  their logic in thematic handler/service classes; do not register secondary
-  Rising World listeners.
+## Native areas
 
-- UI entrypoints: use `InventoryOverlayButtons` for compact inventory actions and
-  `PluginMenuManager` for the `/ozt` main plugin menu. Register
-  `PluginShortcutVisibility` with a default-visible per-player predicate when a
-  plugin lets players hide shared shortcuts.
-- Indicators: use `SharedIndicators` for reusable HUD indicator slots. Return an
-  `AssetManager` icon key from the provider, not a file path.
-- Info/status: expose player-facing RichText through `PluginInfoStatusProvider`
-  and open it with `PluginInfoStatusProviders.show(player, pluginName)` from
-  plugin-owned buttons, menu items, or commands when appropriate. Use the shared
-  `info-status` icon key for radial Info/Status buttons.
-- Wallet: use `OzIntegration.transfer` for optional player transfers. Keep
-  fulfillment rules in the generated plugin and reconcile uncertain results.
-- Settings: register admin metadata through `PlayerPluginSettingsOverlay`; use
-  `AdminSettingsEntry.group(...)` for sections and `AdminSettingsType.INTEGER`
-  for numeric settings so Tools can apply shared numeric input filtering.
-- i18n: load the plugin i18n instance once during `onEnable()` with
-  `I18n.getInstance(this)`. Other classes may use `I18n.getInstance(pluginName)`
-  after enable.
-- Persistence: use `SQLiteConnectionFactory.open(this)` and repository-local
-  stores for runtime data. Do not use the deprecated Tools `SQLite` class in new
-  plugins.
-- Escape behavior: rely on explicit close controls until the Rising World API
-  provides its planned custom-overlay Escape layer.
-- Common UI helpers and runtime watchers should use Tools contracts instead of
-  duplicating helper code in feature plugins.
+Admins and players with the effective `command_showareas` permission can toggle Areas in the sidebar. Each opening starts with the layer off. Colors distinguish native areas and may repeat. Hover over the small i for names at that point in priority order. Zoom in for small areas. Admins also see hidden names, IDs and priorities. Permission assignments are never displayed.
 
-## Contributor Workflow
+In individual exploration mode, only explored parts of each area appear. Full terrain mode removes that clipping. The map shows up to 128 visible pieces and 12 entries per tooltip. The enabled layer checks the native server API about every 1.2 seconds. No Land Claim plugin is needed.
 
-- Review `AGENTS.md`, `PLANS.md`, `.codex/agents.toml`, and `.codex/skills/` before making structural changes.
-- Verify Rising World API usage with `scripts/verify-plugin-api.sh` when adding or changing API calls.
-- Run `mvn -B -DskipTests package` and `mvn -B test` before release-facing changes are merged.
-- Use `RUNTIME_TESTING.md` and `scripts/docker-runtime-smoke.sh <PluginFolderName>` for runtime smoke tests when behavior changes need server validation.
-- Keep `README.md` and `HISTORY.md` current and use Conventional Commit titles for commits and PRs.
+## Player positions
 
-## JSON-only distribution
+Enable Players in the sidebar for the current map session. Only personally explored chunks show other players, even with full terrain enabled. On PvP servers or when the server classification is unknown, only admins can use this layer. On PvE servers, other viewers see online players with effective `info.showdistance` permission. Offline permissions cannot be verified from Player.db, so only admins see offline positions.
 
-Settings defaults (`settings.default.json`) and translations (`i18n/*.json`)
-are shipped only as JSON. Legacy default and translation `.properties` files
-are no longer included. Runtime settings remain world-scoped as
-`settings.<world>.json`; migration of an existing `settings.properties` and
-its backup remains supported. Updating the package does not delete old files
-already present on the server. Use `mvn clean package` for a fresh local
-package; ZIP assembly also excludes stale legacy settings and translations.
+Online markers are green. Offline markers fade from yellow to red after 14 days and black after 30 days. Hover for the name and online status or last known time in UTC. Markers within 35 screen pixels of a group anchor share a numbered marker. Click a group to center on its anchor and double the zoom up to 8×. Hover for online and offline counts and up to twelve names. Green means at least one member is online. Otherwise the most recent logout determines the color. Your own marker stays separate.
+
+Each view displays up to 128 markers or groups. Positions refresh about every 1.2 seconds, sooner after viewport changes. Admin views prefetch up to 512 recent records across twice the viewport width and height every six seconds or when leaving the prefetched area. Up to 1024 offline records survive for at most 30 seconds in the open view. Closing the layer or losing admin access clears them.
+
+## Player settings
+
+Use Show plugin shortcut to hide the inventory and main menu shortcut for your character. The command remains available.
+
+## Tile reuse
+
+Each open map has 80 display slots. Visible terrain gets priority from the center out. Spare slots can preload one ring of adjacent tiles and retain recently viewed terrain at the same zoom level. Exploration masking applies to every request.
+
+Returning to an area reuses rendered textures for up to five minutes from loading. The server keeps at most 256 inactive tiles across all players, evicting the oldest inactive entries first. The cache matches the player, source, imagery, zoom, coordinates and exact exploration mask. Closing the map retains eligible tiles. Disconnect, erasure and settings reload clear affected entries.
+
+## World settings
+
+Configure these through the Tools admin panel or the world settings JSON.
+
+- `mapTileUrl` is the HTTP(S) server directory containing schema 6
+  `metadata.json`, for example `https://tiles.example.org/server-abc/`.
+  The metadata URL or LOD URL ending in `/{z}/{x}/{y}.png` also works.
+  Use the publication matching this world. Empty disables opening.
+- `completeMap` defaults to false. Enabling it starts everyone in Full map and allows switching to My map.
+  Exploration tracking continues in either mode.
+- `explorationRadius` defaults to 0. Values 0–5 reveal a square of
+  (2r+1)² horizontal chunks around each visited chunk.
+
+Settings reload closes active maps. Missing photo pixels show terrain where
+available. Unpublished tiles remain blank. Individual mode sends only masked
+imagery. Access to an independently public tile host is outside the plugin.
+
+Exploration lives in the world's `oz-map/exploration` folder. Keep the
+matching Tools and map erasure providers installed while data exists.
+See [runtime checks](RUNTIME_TESTING.md) and [backlog](docs/roadmaps/map.md).
+Nearby Shop traders, market criers and Service NPCs group separately by layer. Each group shares a numbered marker. Hover for details on up to six traders or click to zoom in.

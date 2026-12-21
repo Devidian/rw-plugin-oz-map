@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-jar=dist/MavenTemplate/MavenTemplate.jar
+jar=dist/OZMap/OZMap.jar
 jar tf "$jar" > target/template-contents.txt
 if grep -E '^de/omegazirkel/risingworld/(tools/|OZTools)|^net/(jiw|risingworld)/' target/template-contents.txt; then
     echo "Unexpected provider or server classes" >&2

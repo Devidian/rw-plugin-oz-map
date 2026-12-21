@@ -1,5 +1,9 @@
 # Roadmaps
 
+- [OZ Map milestones 1–8 and visibility rules](map.md)
+
+## Inherited template history
+
 - [Roadmap Plan 04 Template Runtime Standards](roadmap-plan-04-template-runtime-standards.md)
 - [Roadmap Plan 03 Template Wallet And Menu Standards](roadmap-plan-03-template-wallet-and-menu-standards.md)
 - [Roadmap Plan 02 Template Standards](roadmap-plan-02-template-standards.md)
