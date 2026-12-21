@@ -1,0 +1,1 @@
+- Align the provided Tools artifact and CI tag with the EventBridge contract used in tests. Runtime integrations remain optional.

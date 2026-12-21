@@ -1,0 +1,9 @@
+name: "MavenPluginTemplate"
+main: de.omegazirkel.risingworld.MavenTemplate
+version: 0.2.1
+author: "Maik 'Devidian' Laschober"
+team: "Omega Zirkel"
+description: "Describe your plugin here"
+license: N/A
+website: N/A
+loadorder: 0
