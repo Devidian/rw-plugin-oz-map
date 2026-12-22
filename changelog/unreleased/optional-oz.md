@@ -1,1 +1,0 @@
-- Isolate shared UI, preserve standalone commands and JSON settings, and expose optional scoped shortcuts, confirmed Wallet transfers and lazy event reporting through OzIntegration.

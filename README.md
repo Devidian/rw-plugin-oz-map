@@ -13,7 +13,7 @@ My map masks unexplored terrain and clips areas and exploration-dependent layers
 
 ## Installation
 
-Use Java 25, Rising World 0.9.4.5 and OZ Tools with the map erasure step.
+Use Java 25, Rising World 0.9.4.5 and OZ Tools 0.42.0 or later.
 Without Tools only diagnostic commands are available. No Manager or other
 plugin is required. Install the local Tools build first, then run
 `mvn -B test` and `mvn -B -DskipTests package`. Install the contents of

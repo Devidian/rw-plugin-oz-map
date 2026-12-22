@@ -4,7 +4,7 @@ Use one `OzIntegration` per enabled plugin on the server thread. The template al
 
 ## Build and installation
 
-Use JDK 25 and the bundled Rising World PluginAPI 0.9.4.5. The retained UI and compatibility examples compile against `com.github.devidian:rw-plugin-oz-tools:0.41.0` (provided, optional). Resolve it from GitHub Packages or install the matching Tools tag locally as in CI. A running server, Wallet, and Events are unnecessary for compilation. Maven relocates only Gson into the plugin namespace so the original JSON catalogs and settings work standalone.
+Use JDK 25 and the bundled Rising World PluginAPI 0.9.4.5. The retained UI and compatibility examples compile against `com.github.devidian:rw-plugin-oz-tools:0.42.0` (provided, optional). Resolve it from GitHub Packages or install the matching Tools tag locally as in CI. A running server, Wallet, and Events are unnecessary for compilation. Maven relocates only Gson into the plugin namespace so the original JSON catalogs and settings work standalone.
 
 Run `mvn -B clean package` and `scripts/verify-optional-oz.sh`. Install the distribution folder in Plugins. Rename **all** template packages including the Gson relocation, classes, metadata and icons in a derived plugin. Rising World shares the plugin loader, so duplicate classes can shadow another plugin.
 

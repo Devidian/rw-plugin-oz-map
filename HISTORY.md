@@ -1,15 +1,9 @@
 # OZ Map
 
-## Unreleased
-- Respect per-plugin layer switches and group personally known Stargates by zoom.
-- Group sidebar layers by plugin and highlight enabled buttons with the selected navigation theme.
-- Group Restorers and Augmenters on the Service NPC layer.
-- Group market criers separately from Shop traders.
-- Group nearby traders and zoom in by clicking the count.
-- Switch between explored and complete views in the toolbar when authorized.
-- Show external layers supplied through OZ Tools. Administrators can restrict individual layers to explored chunks.
+## [0.1.0] - 2026-12-22
 
-- Add a native map overlay, LOD and satellite imagery, exploration and player erasure.
-- Add optional player markers with exploration and permission checks and offline colors for admins.
-- Group nearby players by zoom level and cache adjacent offline positions per admin view.
-- Add native area projections, overlap tooltips and live updates for authorized viewers.
+Carry a native map and use `/ozmap` to explore the world. Pan, zoom, recenter and switch between terrain and available satellite images. Administrators and players with full map access can switch back to their own discoveries.
+
+Toggle player positions, native areas and optional plugin layers. Click a group to zoom in. Permissions still apply in full view. Set `mapTileUrl` to the published tile directory containing this world’s schema 6 `metadata.json`. Leaving it empty disables the map.
+
+Requires Rising World 0.9.4.5 and OZ Tools 0.42.0 or later.
