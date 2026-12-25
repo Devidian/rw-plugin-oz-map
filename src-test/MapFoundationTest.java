@@ -122,7 +122,7 @@ public class MapFoundationTest {
         var responses = new java.util.concurrent.ConcurrentHashMap<String,byte[]>();
         server.createContext("/", exchange -> {
             try (exchange) {
-                byte[] bytes = responses.get(exchange.getRequestURI().getPath());
+                byte[] bytes = responses.get(exchange.getRequestURI().toString());
                 if (bytes == null) exchange.sendResponseHeaders(404,-1);
                 else {
                     exchange.sendResponseHeaders(200,bytes.length);
@@ -147,6 +147,13 @@ public class MapFoundationTest {
             image.setRGB(0,255,-1);
             image.setRGB(0,0,-1);
             responses.put("/test/8/-1/0.png", png(image));
+            String nativeRoot = "/plugins/oz---map-renderer/";
+            responses.put(nativeRoot + "metadata.json", new String(responses.get("/test/metadata.json"))
+                    .replace("/test/", nativeRoot + "tile?path=").getBytes());
+            responses.put(nativeRoot + "tile?path=8/-1/0.png", png(image));
+            var local = TileSource.open(uri.resolve(nativeRoot));
+            assertTrue(local.satellite());
+            assertNotNull(local.render(tile, true, null));
             BitSet mask = new BitSet();
             mask.set(0);
             var fallback = ImageIO.read(new ByteArrayInputStream(source.render(tile,true,mask)));

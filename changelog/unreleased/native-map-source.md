@@ -1,0 +1,1 @@
+- Accept the optional OZ Map Renderer native directory for both terrain and satellite tiles while retaining external schema 6 support.

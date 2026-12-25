@@ -11,6 +11,7 @@ import javax.imageio.stream.MemoryCacheImageInputStream;
 
 /** Schema 6 publication. Metadata cannot redirect requests outside the configured server directory. */
 record TileSource(URI root, boolean satellite) {
+    private static final String NATIVE_ROOT = "/plugins/oz---map-renderer/";
     private static final String PATTERN = "{z}/{x}/{y}.png";
 
     static URI directory(String value) {
@@ -29,11 +30,12 @@ record TileSource(URI root, boolean satellite) {
         var json = JsonParser.parseString(new String(read(base.resolve("metadata.json"), 65536),
                 StandardCharsets.UTF_8)).getAsJsonObject();
         String id = json.get("serverId").getAsString();
-        String prefix = "/" + id + "/";
+        boolean nativeRoute = NATIVE_ROOT.equals(base.getPath());
+        String prefix = nativeRoute ? NATIVE_ROOT + "tile?path=" : "/" + id + "/";
         if (json.get("schemaVersion").getAsInt() != 6 || json.get("chunkSize").getAsInt() != 32
                 || json.get("tileSize").getAsInt() != Tile.SIZE || json.get("nativeTileSizeChunks").getAsInt() != 2
                 || json.get("pixelsPerBlock").getAsInt() != 4 || json.get("nativeZoom").getAsInt() != 8
-                || json.get("minZoom").getAsInt() != 0 || !base.getPath().endsWith(prefix)
+                || json.get("minZoom").getAsInt() != 0 || (!nativeRoute && !base.getPath().endsWith(prefix))
                 || !(prefix + PATTERN).equals(json.get("tileUrl").getAsString()))
             throw new IOException("Unsupported renderer metadata");
         return new TileSource(base, json.has("satelliteTileUrl")
@@ -65,7 +67,7 @@ record TileSource(URI root, boolean satellite) {
     }
 
     private BufferedImage image(String path) throws IOException {
-        byte[] bytes = read(root.resolve(path), 512 * 1024);
+        byte[] bytes = read(root.resolve(NATIVE_ROOT.equals(root.getPath()) ? "tile?path=" + path : path), 512 * 1024);
         var reader = ImageIO.getImageReadersByFormatName("png").next();
         try (var stream = new MemoryCacheImageInputStream(new ByteArrayInputStream(bytes))) {
             reader.setInput(stream);

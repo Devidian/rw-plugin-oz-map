@@ -61,6 +61,7 @@ Configure these through the Tools admin panel or the world settings JSON.
 
 - `mapTileUrl` is the HTTP(S) server directory containing schema 6
   `metadata.json`, for example `https://tiles.example.org/server-abc/`.
+  For OZ Map Renderer use the game query origin plus `/plugins/oz---map-renderer/`. Enable public map publication only if the entire map may be read outside the game.
   The metadata URL or LOD URL ending in `/{z}/{x}/{y}.png` also works.
   Use the publication matching this world. Empty disables opening.
 - `completeMap` defaults to false. Enabling it starts everyone in Full map and allows switching to My map.

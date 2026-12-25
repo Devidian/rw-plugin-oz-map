@@ -1,5 +1,6 @@
 # PLANS.md
 
+- [x] Support the optional native renderer directory. Consumer and masking checks cover synthetic tiles. Live visual acceptance is pending.
 - [x] Registered layer switches and Stargate clustering. Accepted on Development.
 Planning is stored in repository-local docs.
 

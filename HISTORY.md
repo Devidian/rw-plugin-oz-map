@@ -1,5 +1,9 @@
 # OZ Map
 
+## Unreleased
+
+Support native OZ Map Renderer terrain and satellite tiles alongside external schema 6 directories.
+
 ## [0.1.0] - 2026-12-22
 
 Carry a native map and use `/ozmap` to explore the world. Pan, zoom, recenter and switch between terrain and available satellite images. Administrators and players with full map access can switch back to their own discoveries.
