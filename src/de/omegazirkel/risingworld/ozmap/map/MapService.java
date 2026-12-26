@@ -3,6 +3,8 @@ package de.omegazirkel.risingworld.ozmap.map;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.*;
+import de.omegazirkel.risingworld.tools.bridge.MapSetupBridge;
+import de.omegazirkel.risingworld.tools.bridge.MapTileBridge;
 import java.util.concurrent.*;
 import de.omegazirkel.risingworld.ozmap.PluginSettings;
 import de.omegazirkel.risingworld.tools.I18n;
@@ -34,6 +36,8 @@ public final class MapService {
     private int ticks;
     private Future<TileSource> probe;
     private String checkedUrl;
+    private Runnable unregister = () -> {};
+    private Object generation;
     private String playerDatabase;
 
     public MapService(net.risingworld.api.Plugin plugin, PluginSettings settings, I18n language, OZLogger log) {
@@ -56,6 +60,15 @@ public final class MapService {
             return true;
         });
         settings.onChange = this::closeAll;
+        unregister = MapSetupBridge.register("map", () -> Map.of("version", plugin.getDescription("version"),
+                "mode", settings.sourceMode,
+                "url", Boolean.toString(!settings.mapTileUrl.isBlank()),
+                "local", Boolean.toString(settings.localSource() && MapTileBridge.identity() != null)),
+                (player, action) -> player.isAdmin() && switch (action) {
+                    case LOCAL -> settings.selectSource("local");
+                    case DISABLED -> settings.selectSource("disabled");
+                    default -> false;
+                });
         timer.start();
         for (Player p : Server.getAllPlayers()) track(p);
     }
@@ -104,17 +117,40 @@ public final class MapService {
             return;
         }
         close(player);
+        if (!settings.localSource() && settings.externalSource().isBlank()) {
+            warn(player, player.isAdmin() ? "nosource" : "unavailable");
+            return;
+        }
         try {
-            var base = TileSource.directory(settings.mapTileUrl);
+            checkGeneration();
+            if (settings.localSource()) {
+                Object current = generation;
+                if (current == null) {
+                    warn(player, player.isAdmin() ? "renderer" : "unavailable");
+                    return;
+                }
+                opening.put(player, workers.submit(() -> TileSource.local(current)));
+                return;
+            }
+            var base = TileSource.directory(settings.externalSource());
             opening.put(player, workers.submit(() -> TileSource.open(base)));
         } catch (IllegalArgumentException | RejectedExecutionException ex) {
             warn(player, "unavailable");
         }
     }
 
+    private void checkGeneration() {
+        Object current = settings.localSource() ? MapTileBridge.identity() : null;
+        if (current != generation) {
+            closeAll();
+            generation = current;
+        }
+    }
+
     private void checkSource() {
-        if (!settings.mapTileUrl.equals(checkedUrl)) {
-            checkedUrl = settings.mapTileUrl;
+        checkGeneration();
+        if (!settings.externalSource().equals(checkedUrl)) {
+            checkedUrl = settings.externalSource();
             if (probe != null) probe.cancel(true);
             probe = null;
             if (!checkedUrl.isBlank()) {
@@ -154,7 +190,8 @@ public final class MapService {
             track(player);
             var record = records.get(player.getDbID());
             if (!hasMap(player)) warn(player, "missing");
-            else if (future.state() != Future.State.SUCCESS || record == null) warn(player, "unavailable");
+            else if (future.state() != Future.State.SUCCESS || record == null)
+                warn(player, player.isAdmin() && record != null ? "metadata" : "unavailable");
             else {
                 try {
                     views.put(player, new MapOverlay(player, language, future.resultNow(), cache,
@@ -246,6 +283,9 @@ public final class MapService {
     }
 
     private void closeAll() {
+        if (probe != null) probe.cancel(true);
+        probe = null;
+        checkedUrl = null;
         List.copyOf(opening.keySet()).forEach(this::close);
         List.copyOf(views.keySet()).forEach(this::close);
         visibility.clear();
@@ -254,6 +294,7 @@ public final class MapService {
 
     public void stop() {
         settings.onChange = () -> {};
+        unregister.run();
         timer.kill();
         if (erasure != null) erasure.close();
         erasure = null;

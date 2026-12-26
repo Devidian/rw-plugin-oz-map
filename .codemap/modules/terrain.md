@@ -29,3 +29,4 @@ creating client textures. No Manager dependency is required.
 
 - `rw-map-rendering/publication` — [schema 6 reader](../../src/de/omegazirkel/risingworld/ozmap/map/TileSource.java) uses published metadata and signed PNG paths.
 - `rw-plugin-oz-map-renderer/runtime` — [source](../../src/de/omegazirkel/risingworld/ozmap/map/TileSource.java) supports optional native metadata and fixed tile query route. The reader always constructs local paths under the configured directory.
+- `rw-plugin-oz-tools/shared-api` — [TileSource](../../src/de/omegazirkel/risingworld/ozmap/map/TileSource.java) shares masking and satellite fallback across HTTP and MapTileBridge. The provider identity participates in cache keys. [Tests](../../src-test/MapFoundationTest.java) cover source changes.

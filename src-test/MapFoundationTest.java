@@ -2,6 +2,7 @@ package de.omegazirkel.risingworld.ozmap.map;
 
 import static org.junit.Assert.*;
 import java.util.*;
+import de.omegazirkel.risingworld.tools.bridge.MapTileBridge;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.net.*;
@@ -13,6 +14,26 @@ import org.junit.rules.TemporaryFolder;
 
 public class MapFoundationTest {
     @Rule public TemporaryFolder temp = new TemporaryFolder();
+
+    @Test public void localRequiresApprovalAndRetainsManualUrl() throws Exception {
+        var settings = de.omegazirkel.risingworld.ozmap.PluginSettings.getInstance(new de.omegazirkel.risingworld.OZMap());
+        Path path = temp.newFile("settings.world.json").toPath();
+        Files.writeString(path, "{\"mapTileUrl\":\"\"}");
+        settings.initSettings(path.toString());
+        assertFalse(settings.localSource());
+        assertTrue(settings.selectSource("local"));
+        assertTrue(settings.selectSource("automatic"));
+        assertTrue(settings.localSource());
+        Files.writeString(path, "{\"mapTileUrl\":\"https://tiles.example/world/\"}");
+        settings.initSettings(path.toString());
+        assertEquals("https://tiles.example/world/", settings.externalSource());
+        assertTrue(settings.selectSource("local"));
+        assertTrue(settings.externalSource().isEmpty());
+        assertTrue(settings.selectSource("automatic"));
+        assertEquals("https://tiles.example/world/", settings.externalSource());
+        assertFalse(settings.localSource());
+        assertFalse(settings.selectSource("bogus"));
+    }
 
     @Test public void nativeZoomKeepsCenterAndClampsScale() {
         int origin = MapOverlay.ORIGIN;
@@ -156,6 +177,18 @@ public class MapFoundationTest {
             assertNotNull(local.render(tile, true, null));
             BitSet mask = new BitSet();
             mask.set(0);
+            Runnable unregister = MapTileBridge.register(path -> {
+                byte[] result = responses.get(nativeRoot + (path.equals("metadata.json") ? path : "tile?path=" + path));
+                if (result == null) throw new FileNotFoundException(path);
+                return result;
+            }, () -> false);
+            TileSource internal;
+            try {
+                internal = TileSource.local(MapTileBridge.identity());
+                assertArrayEquals(local.render(tile, true, mask), internal.render(tile, true, mask));
+                assertArrayEquals(local.render(tile, false, null), internal.render(tile, false, null));
+            } finally { unregister.run(); }
+            assertThrows(IOException.class, () -> internal.render(tile, false, null));
             var fallback = ImageIO.read(new ByteArrayInputStream(source.render(tile,true,mask)));
             assertEquals(-1, fallback.getRGB(0,255));
             assertEquals(0, fallback.getRGB(0,0));

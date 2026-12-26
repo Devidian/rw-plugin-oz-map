@@ -56,8 +56,18 @@
         "desc": "Reload- und Wartungsverhalten zur Laufzeit.",
         "label": "Laufzeit"
       },
-      "maptileurl": {
+      "sourcemode": {
         "label": "Kartenquelle",
+        "desc": "Automatisch bevorzugt die URL. Lokale Karten erst nach Bestätigung.",
+        "option": {
+          "automatic": "Automatisch",
+          "local": "Lokaler Renderer",
+          "external": "Externe URL",
+          "disabled": "Deaktiviert"
+        }
+      },
+      "maptileurl": {
+        "label": "Externe Karten-URL",
         "desc": "URL des Serverordners mit metadata.json"
       },
       "completemap": {
@@ -86,6 +96,9 @@
       "lastOnline": "Zuletzt online",
       "position": "Deine Position",
       "missing": "Du benötigst eine Karte im Inventar.",
+      "nosource": "Keine aktive Kartenquelle. Einrichtung in /omr prüfen.",
+      "metadata": "Metadaten fehlen oder sind ungültig. Erzeugte Kacheln oder externe URL prüfen.",
+      "renderer": "Lokaler Renderer fehlt oder ist inkompatibel.",
       "unavailable": "Kartenquelle nicht eingerichtet oder nicht erreichbar.",
       "title": "Weltkarte",
       "center": "Zentrieren",

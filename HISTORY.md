@@ -1,8 +1,9 @@
 # OZ Map
 
-## Unreleased
+## [0.2.0] - 2026-12-26
 
-Support native OZ Map Renderer terrain and satellite tiles alongside external schema 6 directories.
+- Select local, external, automatic or disabled map sources. Keep manual URLs and discard stale provider generations.
+- Accept the optional OZ Map Renderer native directory for both terrain and satellite tiles while retaining external schema 6 support.
 
 ## [0.1.0] - 2026-12-22
 

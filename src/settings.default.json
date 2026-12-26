@@ -1,5 +1,6 @@
 {
   "enableWelcomeMessage": false,
+  "sourceMode": "automatic",
   "mapTileUrl": "",
   "exploredOnlyLayers": "",
   "completeMap": false,

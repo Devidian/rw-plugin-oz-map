@@ -1,6 +1,6 @@
 name: "OZ - Map"
 main: de.omegazirkel.risingworld.OZMap
-version: 0.1.0
+version: 0.2.0
 author: "Maik 'Devidian' Laschober"
 team: "Omega Zirkel"
 description: "World map and individual exploration"

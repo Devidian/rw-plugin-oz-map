@@ -1,5 +1,7 @@
 # PLANS.md
 
+- [ ] Select local, external, automatic or disabled map sources. Keep manual URLs and discard stale provider generations. Verify Development reload, privacy and migration before release.
+
 - [x] Support the optional native renderer directory. Consumer and masking checks cover synthetic tiles. Live visual acceptance is pending.
 - [x] Registered layer switches and Stargate clustering. Accepted on Development.
 Planning is stored in repository-local docs.

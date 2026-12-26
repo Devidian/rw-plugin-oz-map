@@ -28,6 +28,38 @@ public class PluginSettings {
 	// Settings
 	public boolean enableWelcomeMessage = false;
 	public String mapTileUrl = "";
+    public String sourceMode = "automatic";
+    private boolean localApproved;
+
+    public boolean localSource() {
+        return "local".equals(sourceMode)
+                || ("automatic".equals(sourceMode) && mapTileUrl.isBlank() && localApproved);
+    }
+
+    public String externalSource() {
+        return ("automatic".equals(sourceMode) || "external".equals(sourceMode)) ? mapTileUrl : "";
+    }
+
+    public boolean selectSource(String mode) {
+        if (!validMode(mode)) return false;
+        if ("local".equals(mode)) {
+            try {
+                var values = new LinkedHashMap<>(JsonSettingsFile.loadFlat(settingsFile));
+                values.put("sourceMode", mode);
+                values.put("localApproved", "true");
+                JsonSettingsFile.writeFlatAtomically(settingsFile, values);
+            } catch (IOException failure) {
+                logger().error("Cannot save map source: " + failure);
+                return false;
+            }
+        } else if (!SettingsFileEditor.writeValue(settingsFile, "sourceMode", mode)) return false;
+        initSettings(settingsFile.toString());
+        return sourceMode.equals(mode);
+    }
+
+    private static boolean validMode(String mode) {
+        return mode.matches("automatic|external|local|disabled");
+    }
 	public boolean completeMap;
 	public int explorationRadius;
 	public Set<String> exploredOnlyLayers = Set.of();
@@ -96,6 +128,7 @@ public class PluginSettings {
 
 	public void initSettings(String filePath) {
 		onChange.run();
+        sourceMode = "disabled";
 		completeMap = false;
 		exploredOnlyLayers = Set.of("*");
 		mapTileUrl = "";
@@ -110,7 +143,10 @@ public class PluginSettings {
 			int radius = Integer.parseInt(settings.getOrDefault("explorationRadius", "0"));
 			explorationRadius = radius >= 0 && radius <= 5 ? radius : 0;
 			exploredOnlyLayers = restrictions(settings.getOrDefault("exploredOnlyLayers", ""));
-			mapTileUrl = settings.getOrDefault("mapTileUrl", "").strip();
+			localApproved = "true".equals(settings.get("localApproved"));
+            String mode = settings.getOrDefault("sourceMode", "automatic");
+            sourceMode = validMode(mode) ? mode : "disabled";
+            mapTileUrl = settings.getOrDefault("mapTileUrl", "").strip();
 			completeMap = "true".equals(settings.get("completeMap"));
 			enableWelcomeMessage = settings.getOrDefault("enableWelcomeMessage",
 					defaults.getOrDefault("enableWelcomeMessage", "false")).contentEquals("true");
@@ -137,7 +173,11 @@ public class PluginSettings {
 						"If true, this plugin sends a welcome message when a player joins.",
 						AdminSettingsType.BOOLEAN),
 				AdminSettingsEntry.group("terrain", text("terrain", "label"), text("terrain", "desc")),
-				entry("mapTileUrl", AdminSettingsType.STRING),
+				new AdminSettingsEntry("sourceMode", text("sourceMode", "label"), text("sourceMode", "desc"),
+                        sourceMode, "automatic", AdminSettingsType.SELECT, false,
+                        this::selectSource,
+                        java.util.List.of("automatic", "local", "external", "disabled")),
+                entry("mapTileUrl", AdminSettingsType.STRING),
 				entry("completeMap", AdminSettingsType.BOOLEAN),
 				entry("exploredOnlyLayers", AdminSettingsType.STRING),
 				entry("explorationRadius", AdminSettingsType.INTEGER));
@@ -162,7 +202,8 @@ public class PluginSettings {
 				type,
 				false,
 				value -> {
-					if ("explorationRadius".equals(key) && !value.matches("[0-5]"))
+					if ("sourceMode".equals(key) && !validMode(value)) return false;
+                    if ("explorationRadius".equals(key) && !value.matches("[0-5]"))
 						return false;
 					if ("exploredOnlyLayers".equals(key) && restrictions(value).contains("*"))
 						return false;

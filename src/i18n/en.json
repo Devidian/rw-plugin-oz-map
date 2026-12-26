@@ -56,8 +56,18 @@
         "desc": "Runtime reload and maintenance behavior.",
         "label": "Runtime"
       },
-      "maptileurl": {
+      "sourcemode": {
         "label": "Map source",
+        "desc": "Automatic prefers the URL. Local access requires confirmation.",
+        "option": {
+          "automatic": "Automatic",
+          "local": "Local renderer",
+          "external": "External URL",
+          "disabled": "Disabled"
+        }
+      },
+      "maptileurl": {
+        "label": "External map URL",
         "desc": "URL of the server folder containing metadata.json"
       },
       "completemap": {
@@ -86,6 +96,9 @@
       "lastOnline": "Last online",
       "position": "Your position",
       "missing": "You need a map in your inventory.",
+      "nosource": "No active map source. Check setup in /omr.",
+      "metadata": "Missing or invalid metadata. Check generated tiles or the external URL.",
+      "renderer": "Local renderer missing or incompatible.",
       "unavailable": "Map source is not configured or unavailable.",
       "title": "World map",
       "center": "Recenter",
